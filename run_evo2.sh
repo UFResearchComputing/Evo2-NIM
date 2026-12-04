@@ -20,7 +20,7 @@ HYENA_PATH="/usr/local/lib/python3.12/dist-packages/nemo/collections/llm/gpt/mod
 # Select model variant
 VARIANT="${1:-7b}"
 case "$VARIANT" in
-    7b) LOCAL_NIM_CACHE="$BASE_DIR/nim_cache" ;;
+    7b) LOCAL_NIM_CACHE="$BASE_DIR/nim_cache_7b" ;;
     40b) LOCAL_NIM_CACHE="$BASE_DIR/nim_cache_40b" ;;
     *) echo "Usage: bash run_evo2.sh [7b|40b]" >&2; exit 1 ;;
 esac
