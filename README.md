@@ -321,7 +321,7 @@ In the tested image, this returned profile `c0efd4ff4b5cb005a1ef69834a5df3ae3748
 
 ## References
 
-- [NVIDIA Evo 2 NIM documentation](https://docs.nvidia.com/nim/bionemo/evo2/2.2.0/quickstart-guide)
+- [NVIDIA Evo 2 NIM documentation](https://docs.nvidia.com/nim/bionemo/evo2/2.1.0/quickstart-guide)
 - [NVIDIA Evo 2 NIM endpoints](https://docs.nvidia.com/nim/bionemo/evo2/endpoints)
 - [Arc Institute Evo 2 source code](https://github.com/ArcInstitute/evo2)
 - [Evo 2 research paper (Nature)](https://doi.org/10.1038/s41586-026-10176-5)
