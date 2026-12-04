@@ -293,9 +293,60 @@ Keep the GPU type, input sequences, generation settings and benchmark procedure 
 
 ## Stopping the NIM Service
 
-For an interactive session, press `Ctrl+C` in the server terminal. Exit the interactive allocation when you no longer need it. For a batch job, run `scancel JOB_ID` using your actual Slurm job ID. Verify shutdown with `squeue -u "$USER"` for batch jobs and the readiness endpoint on the server node.
+### Interactive Session
 
-Keep the model cache for future launches. There is no need to remove the downloaded checkpoints after each run. Do not delete shared or other users' files.
+To stop the NIM service, press `Ctrl+C` in the server terminal. 
+If the service does not respond, press `Ctrl+\` as an alternative.
+
+> **Note:** `Ctrl+\` sends a `SIGQUIT` signal, which may terminate 
+> the process abruptly and generate a core dump.
+
+Once the service has stopped, exit the interactive allocation 
+if you no longer need the allocated resources:
+
+```bash
+exit
+```
+
+### Slurm Batch Job
+
+Check your running jobs:
+
+```bash
+squeue -u "$USER"
+```
+
+Cancel the corresponding job using its actual Slurm job ID:
+
+```bash
+scancel JOB_ID
+```
+
+### Verify Shutdown
+
+Confirm that the NIM service is no longer responding by checking 
+the readiness endpoint on the server node:
+
+```bash
+curl http://localhost:8000/v1/health/ready
+```
+
+A connection failure indicates that the endpoint is no longer accessible.
+
+Check whether the server processes have released GPU memory 
+while you still have access to the compute node:
+
+```bash
+nvidia-smi
+```
+
+Verify that the Slurm job has terminated:
+
+```bash
+squeue -u "$USER"
+```
+
+> **Important:** Stopping the NIM service within an interactive session does not automatically release the Slurm allocation. You must exit the interactive session or cancel the Slurm job to release the allocated GPU, CPU, and memory resources. Keep the model cache for future launches. There is no need to remove the downloaded checkpoints after each run. Do not delete shared or other users' files.
 
 ## Troubleshooting
 
