@@ -145,7 +145,7 @@ Instead of using the desktop, request an interactive GPU allocation from the log
 ```bash
 srun --partition=hpg-b200 --account=groupname \
     --nodes=1 --ntasks=1 --cpus-per-task=16 \
-    --gres=gpu:1 --mem=128G --time=08:00:00 \
+    --gres=gpu:1 --mem=128G --time=01:00:00 \
     --pty /bin/bash -i
 ```
 
